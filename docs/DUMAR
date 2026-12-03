@@ -1,0 +1,99 @@
+DUMAR Master Reference Specification 
+
+1. Core Identity and Purpose 
+
+System Name: DUMAR (Dynamic Uncertainty-Gated Multi-Agent Routing), an inline neuro-symbolic privacy trust layer and reverse proxy for healthcare Shadow AI governance. 
+
+Problem Solved: Prevents clinicians and staff from accidentally leaking HIPAA Safe Harbor Protected Health Information (PHI) when pasting patient notes into unapproved external LLMs, without forcing them to change their workflow or wait on slow multi-LLM pipelines. 
+
+Core Engine: One locally hosted, 4-bit QLoRA fine-tuned Mistral 7B Small Language Model (SLM) wrapped in a deterministic Python middleware pipeline (no external cloud APIs, no second heavy foundation model, and no LLM-as-a-judge supervisor). 
+
+2. End-to-End Pipeline Flow (Step-by-Step) 
+
+Outbound Interception: The hospital's local API gateway (POST /v1/chat/completions) or browser sidebar extension catches the clinician's prompt before it leaves the hospital network. 
+
+Stage 1 — Pre-Router Trie & Pattern Filter (<1 ms): A compiled Aho-Corasick trie and regex scanner pre-locks obvious structured HIPAA identifiers (MRNs, SSNs, phone/fax numbers, emails, IP addresses, URLs, and standard numeric dates) before neural routing even starts. 
+
+Stage 2 — Approach A: Local PageIndex Section Tree: A vectorless structural parser breaks the clinical note into a hierarchical outline (Demographics Header, Chief Complaint / HPI, Assessment & Plan, Dictation Sign-Off) so DUMAR knows where high-risk patient data sits and pinpoints exact section paths for any missed leaks. 
+
+Stage 3 — Approach B: Local Clinical Ontology Graph (NetworkX): Maps candidate entities into a directed Safe Harbor relationship schema (Patient, Provider, Facility, GeographicLocation, ClinicalCondition, TemporalMarker). It separates real PHI links (Patient $\rightarrow$ admitted_to $\rightarrow$ Facility) from medical eponyms (Condition $\rightarrow$ eponym_of $\rightarrow$ Parkinson's) and detects quasi-identifier combinations (Name + Date + Facility). 
+
+Stage 4 — Primary SLM Pass & Supervisor-Free Deterministic Router: 
+
+The fine-tuned Mistral 7B model extracts candidate PHI entities and computes token-level log-probability confidence ($\bar{c}$). 
+
+The deterministic router evaluates three signals together: Token Confidence ($\bar{c} \ge 0.85$) + PageIndex Section Risk + Ontology Conflict/Linkage Flags. 
+
+Fast-Path Bypass (~75%–78% of notes): High-confidence, conflict-free notes skip extra agent passes immediately. 
+
+Specialist Escalation (~22%–25% of notes): Low-confidence or flagged notes route to lightweight LoRA specialist passes (boundary validation and rare name/location checks) and merge the union of verified spans. 
+
+Stage 5 — Bidirectional Vault Masking & Re-Identification: 
+
+Outbound: Real identifiers are replaced with session-scoped placeholders ([PATIENT_1], [FACILITY_1]), and the lookup key is stored inside an encrypted, ephemeral in-memory vault inside the hospital firewall. Only the scrubbed prompt goes to the external LLM. 
+
+Inbound: When the external LLM replies using [PATIENT_1], the local proxy swaps the real patient name back in for the authorized clinician and deletes the temporary session key. 
+
+3. Everything DUMAR Considers (Inputs & Decision Signals) 
+
+Regulatory Scope: All 18 HIPAA Safe Harbor identifier categories (names, sub-state geography like city/ZIP, dates and ages over 89, phone/fax, email, SSN, MRN, insurance/account/license numbers, vehicle/device serials, URLs, IPs, biometrics, full-face photos, and unique catch-all codes). 
+
+Neural Uncertainty Signal: Mean token log-probability confidence from Mistral 7B. 
+
+Structural Context Signal (PageIndex): Which section of the medical note contains the text (Header and Sign-Off carry higher baseline PHI risk than clinical Assessment paragraphs). 
+
+Relational & Quasi-Identifier Signal (Auto Ontology): Whether a capitalized word is linked to a disease/procedure (keep for clinical utility) or linked to a person/facility/date (redact), plus whether three or more quasi-identifiers appear together. 
+
+Operational Constraints: Sub-10-second interactive latency budget and zero external network calls during sanitization. 
+
+4. Everything DUMAR Aids and Protects 
+
+Clinicians (Doctors, Residents, Nurses): Lets them safely use external generative AI for discharge summaries, clinical translations, and note structuring without manual redaction work or workflow stalls. 
+
+Clinical Data Utility: Protects medical accuracy by preventing false-positive deletion of disease eponyms (Parkinson's, Crohn's, Hodgkin's), lab values, and medication dosages. 
+
+Hospital CISO & Security Teams: Closes the Shadow AI blind spot at the network boundary and tracks which departments or AI tools generate risky traffic. 
+
+HIPAA Privacy & Compliance Officers: Enforces Safe Harbor compliance automatically and provides verifiable audit evidence during regulatory inspections. 
+
+Hospital CFO & Risk Management: Reduces expected annual HIPAA breach fines, class-action exposure, and manual compliance labor. 
+
+5. Everything DUMAR Saves (Storage & Logs) 
+
+Ephemeral Encrypted Session Vault (RAM Only, Auto-Purged): Temporarily holds the Placeholder <-> Real PHI dictionary during an active API round-trip and wipes it immediately once the response is delivered. 
+
+Tamper-Evident Governance Audit Logs (Disk / SIEM): Saves anonymized operational telemetry—timestamps, department/endpoint ID, redacted entity counts by category, PageIndex section leak paths, routing decisions (fast-path vs. escalated), and processing latency—without storing raw patient names or medical text. 
+
+Research & Benchmark Artifacts (Google Drive / GitHub): Saves cleaned evaluation datasets (test.jsonl, mtsamples_500_test.jsonl, pmc_500_test.jsonl), checkpoint logs, metric JSON files, and 10,000-trial Monte Carlo simulation outputs. 
+
+6. Everything DUMAR Gives in Output 
+
+Sanitized Outbound Prompt: Clean clinical text where every Safe Harbor identifier is masked ([PATIENT_1], [MRN_1], [DATE_1]) for safe transmission to external LLMs. 
+
+Structured Entity Extraction JSON: Machine-readable list of detected spans ([{"entity_type": "NAME", "value": "..."}]) with confidence scores and routing flags. 
+
+Real-Time Breach Explanation Card (For the Clinician): A clear UI card showing what was caught, which exact PageIndex section it came from (e.g., Demographics Header > Line 1), and why it posed a privacy risk (e.g., quasi-identifier linkage of Name + Date + Hospital). 
+
+Re-Identified Clinical Response (For the Clinician): The external LLM's final answer restored with the real patient's details locally inside the hospital network. 
+
+Governance & Financial Analytics (For Leadership & Research): 
+
+Technical Metrics: Precision, Recall, F1-Score, Breach Rate ($1 - \text{Recall}$), Fast-Path Bypass Rate, and Latency. 
+
+Financial ROSI Outputs (10,000-Trial Monte Carlo): Annualized Loss Expectancy (ALE) reduction, avoided breach costs, clinical time saved, and Return on Security Investment (ROSI) across hospital sizes. 
+
+7. Current Locked Benchmarks & Remaining Ablation Track 
+
+ASQ-PHI Validation (100 notes, 361 PHI): Single-Pass Mistral 7B = 97.92% F1 (2.22% breach) vs. DUMAR Baseline = 98.34% F1 (1.66% breach, 75.00% bypass, 11.540 s). 
+
+ASQ-PHI Held-Out Test (158 notes, 441 PHI): Single-Pass Mistral 7B = 97.05% F1 (2.95% breach, 7.967 s) vs. DUMAR Baseline = 97.73% F1 (2.27% breach, 77.85% bypass, 8.903 s). 
+
+In Progress / Next Steps: 
+
+Lock real-world baselines on PMC-Patients (500 notes) and MTSamples (500 notes). 
+
+Run 6-stage ablation adding Pre-Router Trie, PageIndex Section Tree (Approach A), Auto Ontology Graph (Approach B), and Hybrid Router + Breach Explainability. 
+
+Feed final empirical breach rates, utility retention, and latency into the 10,000-trial Monte Carlo ROSI simulator. 
+
+ 
