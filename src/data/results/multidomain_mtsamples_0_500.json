@@ -1,0 +1,17 @@
+{
+  "dataset": "MTSamples",
+  "slice": "0:500",
+  "records": 500,
+  "true_positives": 3254,
+  "false_positives": 1123,
+  "false_negatives": 246,
+  "precision": 74.34,
+  "recall": 92.97,
+  "f1": 82.62,
+  "breach_rate": 7.03,
+  "fast_path_bypass_rate": 4.2,
+  "routed_to_specialist": 479,
+  "trie_triggered": 337,
+  "conf_triggered": 297,
+  "avg_latency_sec": 17.322
+}

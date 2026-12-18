@@ -1,0 +1,17 @@
+{
+  "dataset": "PMC-Patients",
+  "slice": "0:500",
+  "records": 500,
+  "true_positives": 3142,
+  "false_positives": 1316,
+  "false_negatives": 358,
+  "precision": 70.48,
+  "recall": 89.77,
+  "f1": 78.96,
+  "breach_rate": 10.23,
+  "fast_path_bypass_rate": 6.0,
+  "routed_to_specialist": 470,
+  "trie_triggered": 387,
+  "conf_triggered": 313,
+  "avg_latency_sec": 17.42
+}

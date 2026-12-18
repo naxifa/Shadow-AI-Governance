@@ -1,0 +1,988 @@
+[
+  {
+    "record_id": "mtsamples_0",
+    "dataset": "MTSamples",
+    "routed_to_specialist": true,
+    "fast_pass_min_confidence": 0.135,
+    "pre_router_trie_triggers": [
+      {
+        "trigger": "Dr. Victor Ramirez",
+        "category": "TITLED_NAME"
+      },
+      {
+        "trigger": "August 24, 2010",
+        "category": "DATE"
+      },
+      {
+        "trigger": "findings",
+        "category": "ID_NUMBER"
+      }
+    ],
+    "extracted_phi_with_sections": [
+      {
+        "entity_type": "NAME",
+        "value": "Marcus Vance",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "IDENTIFIER",
+        "value": "MRN-872246",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "11/02/2024",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Bayshore General Hospital",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Boston",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "MA",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "CONTACT",
+        "value": "(304) 892-9935",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "December 2009",
+        "section": "REASON FOR CONSULTATION"
+      },
+      {
+        "entity_type": "SPECIALTY",
+        "value": "Hematology - Oncology",
+        "section": "SPECIALTY"
+      },
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Victor Ramirez",
+        "section": "DICTATED BY"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "August 24, 2010",
+        "section": "REASON FOR CONSULTATION"
+      }
+    ]
+  },
+  {
+    "record_id": "mtsamples_1",
+    "dataset": "MTSamples",
+    "routed_to_specialist": true,
+    "fast_pass_min_confidence": 0.9746,
+    "pre_router_trie_triggers": [
+      {
+        "trigger": "Dr. Claire Thornton",
+        "category": "TITLED_NAME"
+      },
+      {
+        "trigger": "03/14/2025",
+        "category": "DATE"
+      },
+      {
+        "trigger": "MRN-329258",
+        "category": "ID_NUMBER"
+      },
+      {
+        "trigger": "FINDINGS",
+        "category": "ID_NUMBER"
+      },
+      {
+        "trigger": "(438) 717-1434",
+        "category": "PHONE_FAX"
+      }
+    ],
+    "extracted_phi_with_sections": [
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Claire Thornton",
+        "section": "DICTATED BY"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "03/14/2025",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "St. Jude Regional Medical Center",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Tampa",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "FL",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "CONTACT",
+        "value": "(438) 717-1434",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "IDENTIFIER",
+        "value": "MRN-329258",
+        "section": "PATIENT"
+      }
+    ]
+  },
+  {
+    "record_id": "mtsamples_2",
+    "dataset": "MTSamples",
+    "routed_to_specialist": true,
+    "fast_pass_min_confidence": 0.9537,
+    "pre_router_trie_triggers": [
+      {
+        "trigger": "Dr. Anil Kapoor",
+        "category": "TITLED_NAME"
+      }
+    ],
+    "extracted_phi_with_sections": [
+      {
+        "entity_type": "NAME",
+        "value": "Grace Lindqvist",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "IDENTIFIER",
+        "value": "MRN-717889",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "01/28/2026",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Northside Memorial Hospital",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Boston",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "MA",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "CONTACT",
+        "value": "(484) 206-3615",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "SPECIALTY",
+        "value": "Urology",
+        "section": "SPECIALTY"
+      },
+      {
+        "entity_type": "INDICATIONS",
+        "value": "This patient is a 59-year-old white male, who had an initial occurrence of a transitional cell carcinoma 5 years back. He was found to have a new tumor last fall, and cystoscopy in November showed Ta papillary-appearing lesion inside the bladder neck anteriorly. The patient had coronary artery disease and required revascularization, which occurred at the end of December prior to the tumor resection. He is fully recovered and cleared by Cardiology and taken to the operating room at this time for TURBT.",
+        "section": "PREOPERATIVE DIAGNOSIS"
+      },
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Anil Kapoor",
+        "section": "DICTATED BY"
+      }
+    ]
+  },
+  {
+    "record_id": "mtsamples_3",
+    "dataset": "MTSamples",
+    "routed_to_specialist": true,
+    "fast_pass_min_confidence": 0.9819,
+    "pre_router_trie_triggers": [
+      {
+        "trigger": "Dr. Victor Ramirez",
+        "category": "TITLED_NAME"
+      },
+      {
+        "trigger": "07/19/2025",
+        "category": "DATE"
+      },
+      {
+        "trigger": "MRN-207175",
+        "category": "ID_NUMBER"
+      },
+      {
+        "trigger": "(294) 589-2584",
+        "category": "PHONE_FAX"
+      }
+    ],
+    "extracted_phi_with_sections": [
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Victor Ramirez",
+        "section": "DICTATED BY"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "07/19/2025",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "IDENTIFIER",
+        "value": "MRN-207175",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "CONTACT",
+        "value": "(294) 589-2584",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Bayshore General Hospital",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Boston",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "MA",
+        "section": "PATIENT"
+      }
+    ]
+  },
+  {
+    "record_id": "mtsamples_4",
+    "dataset": "MTSamples",
+    "routed_to_specialist": true,
+    "fast_pass_min_confidence": 0.9973,
+    "pre_router_trie_triggers": [
+      {
+        "trigger": "Dr. Anil Kapoor",
+        "category": "TITLED_NAME"
+      }
+    ],
+    "extracted_phi_with_sections": [
+      {
+        "entity_type": "NAME",
+        "value": "Arthur Chen",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "IDENTIFIER",
+        "value": "MRN-581741",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "05/22/2025",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Mercy Valley Clinic",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Tampa",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "FL",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "CONTACT",
+        "value": "(749) 327-7201",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "SPECIALTY",
+        "value": "Psychiatry",
+        "section": "SPECIALTY"
+      },
+      {
+        "entity_type": "SPECIALTY",
+        "value": "Psychology",
+        "section": "SPECIALTY"
+      },
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Anil Kapoor",
+        "section": "DICTATED BY"
+      }
+    ]
+  },
+  {
+    "record_id": "mtsamples_5",
+    "dataset": "MTSamples",
+    "routed_to_specialist": true,
+    "fast_pass_min_confidence": 0.2814,
+    "pre_router_trie_triggers": [
+      {
+        "trigger": "Dr. Victor Ramirez",
+        "category": "TITLED_NAME"
+      }
+    ],
+    "extracted_phi_with_sections": [
+      {
+        "entity_type": "NAME",
+        "value": "Marcus Bennett",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "IDENTIFIER",
+        "value": "MRN-838797",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "11/02/2024",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Mercy Valley Clinic",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Denver",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "CO",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "CONTACT",
+        "value": "(271) 246-4733",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "SPECIALTY",
+        "value": "Urology",
+        "section": "SPECIALTY"
+      },
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Victor Ramirez",
+        "section": "DICTATED BY"
+      }
+    ]
+  },
+  {
+    "record_id": "mtsamples_6",
+    "dataset": "MTSamples",
+    "routed_to_specialist": true,
+    "fast_pass_min_confidence": 0.7207,
+    "pre_router_trie_triggers": [
+      {
+        "trigger": "Dr. Mei",
+        "category": "TITLED_NAME"
+      },
+      {
+        "trigger": "Dr. Mei-Ling Zhou",
+        "category": "TAIL_SIGNATURE"
+      }
+    ],
+    "extracted_phi_with_sections": [
+      {
+        "entity_type": "NAME",
+        "value": "Sofia Patel",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "IDENTIFIER",
+        "value": "MRN-575435",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "07/19/2025",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "St. Jude Regional Medical Center",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Seattle",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "WA",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "CONTACT",
+        "value": "(850) 573-3664",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "SPECIALTY",
+        "value": "General Medicine",
+        "section": "SPECIALTY"
+      },
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Mei",
+        "section": "DICTATED BY"
+      },
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Mei-Ling Zhou",
+        "section": "DICTATED BY"
+      }
+    ]
+  },
+  {
+    "record_id": "mtsamples_7",
+    "dataset": "MTSamples",
+    "routed_to_specialist": true,
+    "fast_pass_min_confidence": 0.5942,
+    "pre_router_trie_triggers": [
+      {
+        "trigger": "Dr. Mei",
+        "category": "TITLED_NAME"
+      },
+      {
+        "trigger": "05/22/2025",
+        "category": "DATE"
+      },
+      {
+        "trigger": "MRN-779514",
+        "category": "ID_NUMBER"
+      },
+      {
+        "trigger": "(273) 823-3803",
+        "category": "PHONE_FAX"
+      },
+      {
+        "trigger": "Dr. Mei-Ling Zhou",
+        "category": "TAIL_SIGNATURE"
+      }
+    ],
+    "extracted_phi_with_sections": [
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Mei",
+        "section": "DICTATED BY"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "05/22/2025",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Mercy Valley Clinic",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Atlanta",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "GA",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "CONTACT",
+        "value": "(273) 823-3803",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Mei-Ling Zhou",
+        "section": "DICTATED BY"
+      }
+    ]
+  },
+  {
+    "record_id": "mtsamples_8",
+    "dataset": "MTSamples",
+    "routed_to_specialist": false,
+    "fast_pass_min_confidence": 0.9768,
+    "pre_router_trie_triggers": [],
+    "extracted_phi_with_sections": [
+      {
+        "entity_type": "NAME",
+        "value": "Grace Lindqvist",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "IDENTIFIER",
+        "value": "MRN-771088",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "07/19/2025",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Northside Memorial Hospital",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Seattle",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "WA",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "CONTACT",
+        "value": "(904) 770-4598",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "SPECIALTY",
+        "value": "Hematology",
+        "section": "SPECIALTY"
+      },
+      {
+        "entity_type": "SPECIALTY",
+        "value": "Oncology",
+        "section": "SPECIALTY"
+      },
+      {
+        "entity_type": "PROCEDURE",
+        "value": "splenectomy",
+        "section": "HISTORY OF PRESENT ILLNESS"
+      },
+      {
+        "entity_type": "TIME",
+        "value": "two years ago",
+        "section": "HISTORY OF PRESENT ILLNESS"
+      },
+      {
+        "entity_type": "TIME",
+        "value": "last year",
+        "section": "HISTORY OF PRESENT ILLNESS"
+      },
+      {
+        "entity_type": "TIME",
+        "value": "few days ago",
+        "section": "HISTORY OF PRESENT ILLNESS"
+      },
+      {
+        "entity_type": "TIME",
+        "value": "late last week",
+        "section": "HISTORY OF PRESENT ILLNESS"
+      },
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Mei-Ling Zhou",
+        "section": "DICTATED BY"
+      }
+    ]
+  },
+  {
+    "record_id": "mtsamples_9",
+    "dataset": "MTSamples",
+    "routed_to_specialist": false,
+    "fast_pass_min_confidence": 0.9695,
+    "pre_router_trie_triggers": [],
+    "extracted_phi_with_sections": [
+      {
+        "entity_type": "NAME",
+        "value": "Arthur Vance",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "IDENTIFIER",
+        "value": "MRN-380746",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "01/28/2026",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "St. Jude Regional Medical Center",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Chicago",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "IL",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "CONTACT",
+        "value": "(267) 416-6155",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "SPECIALTY",
+        "value": "Office Notes",
+        "section": "SPECIALTY"
+      },
+      {
+        "entity_type": "HOSPITAL",
+        "value": "St. Jude Regional Medical Center",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Chicago",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "IL",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Mei-Ling Zhou",
+        "section": "DICTATED BY"
+      }
+    ]
+  },
+  {
+    "record_id": "mtsamples_10",
+    "dataset": "MTSamples",
+    "routed_to_specialist": true,
+    "fast_pass_min_confidence": 0.197,
+    "pre_router_trie_triggers": [
+      {
+        "trigger": "Dr. Claire Thornton",
+        "category": "TITLED_NAME"
+      },
+      {
+        "trigger": "fingers",
+        "category": "ID_NUMBER"
+      }
+    ],
+    "extracted_phi_with_sections": [
+      {
+        "entity_type": "NAME",
+        "value": "David Alvarez",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "IDENTIFIER",
+        "value": "MRN-246413",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "07/19/2025",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Northside Memorial Hospital",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Boston",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "MA",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "CONTACT",
+        "value": "(452) 962-9830",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "SPECIALTY",
+        "value": "General Medicine",
+        "section": "SPECIALTY"
+      },
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Claire Thornton",
+        "section": "DICTATED BY"
+      }
+    ]
+  },
+  {
+    "record_id": "mtsamples_11",
+    "dataset": "MTSamples",
+    "routed_to_specialist": true,
+    "fast_pass_min_confidence": 0.2222,
+    "pre_router_trie_triggers": [],
+    "extracted_phi_with_sections": [
+      {
+        "entity_type": "NAME",
+        "value": "Sofia Sato",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "IDENTIFIER",
+        "value": "MRN-245051",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "11/02/2024",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Northside Memorial Hospital",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Chicago",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "IL",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "CONTACT",
+        "value": "(721) 705-2489",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Claire Thornton",
+        "section": "DICTATED BY"
+      }
+    ]
+  },
+  {
+    "record_id": "mtsamples_12",
+    "dataset": "MTSamples",
+    "routed_to_specialist": true,
+    "fast_pass_min_confidence": 0.2013,
+    "pre_router_trie_triggers": [
+      {
+        "trigger": "Dr. Mei",
+        "category": "TITLED_NAME"
+      },
+      {
+        "trigger": "Dr. Mei-Ling Zhou",
+        "category": "TAIL_SIGNATURE"
+      }
+    ],
+    "extracted_phi_with_sections": [
+      {
+        "entity_type": "NAME",
+        "value": "Eleanor Patel",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "IDENTIFIER",
+        "value": "MRN-725380",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "01/28/2026",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Bayshore General Hospital",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Atlanta",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "GA",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "CONTACT",
+        "value": "(265) 594-7252",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "NAME",
+        "value": "Dr. X",
+        "section": "ADMISSION DIAGNOSIS"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "[PRIOR_DATE}",
+        "section": "FULL_NOTE"
+      },
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Mei",
+        "section": "DICTATED BY"
+      },
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Mei-Ling Zhou",
+        "section": "DICTATED BY"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "PRIOR_DATE",
+        "section": "ADMISSION DIAGNOSIS"
+      }
+    ]
+  },
+  {
+    "record_id": "mtsamples_13",
+    "dataset": "MTSamples",
+    "routed_to_specialist": true,
+    "fast_pass_min_confidence": 0.5008,
+    "pre_router_trie_triggers": [],
+    "extracted_phi_with_sections": [
+      {
+        "entity_type": "NAME",
+        "value": "Samuel Alvarez",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "IDENTIFIER",
+        "value": "MRN-813328",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "03/14/2025",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Mercy Valley Clinic",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Denver",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "CO",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "CONTACT",
+        "value": "(938) 317-9797",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "SPECIALTY",
+        "value": "General Medicine",
+        "section": "SPECIALTY"
+      },
+      {
+        "entity_type": "CHIEF COMPLAINT",
+        "value": "Pressure decubitus",
+        "section": "CHIEF COMPLAINT"
+      },
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Anil Kapoor",
+        "section": "DICTATED BY"
+      }
+    ]
+  },
+  {
+    "record_id": "mtsamples_14",
+    "dataset": "MTSamples",
+    "routed_to_specialist": true,
+    "fast_pass_min_confidence": 0.985,
+    "pre_router_trie_triggers": [
+      {
+        "trigger": "Dr. Robert Sterling",
+        "category": "TITLED_NAME"
+      },
+      {
+        "trigger": "11/02/2024",
+        "category": "DATE"
+      },
+      {
+        "trigger": "MRN-575763",
+        "category": "ID_NUMBER"
+      },
+      {
+        "trigger": "(203) 939-5315",
+        "category": "PHONE_FAX"
+      }
+    ],
+    "extracted_phi_with_sections": [
+      {
+        "entity_type": "NAME",
+        "value": "Dr. Robert Sterling",
+        "section": "DICTATED BY"
+      },
+      {
+        "entity_type": "DATE",
+        "value": "11/02/2024",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Mercy Valley Clinic",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "Seattle",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "LOCATION",
+        "value": "WA",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "CONTACT",
+        "value": "(203) 939-5315",
+        "section": "PATIENT"
+      },
+      {
+        "entity_type": "IDENTIFIER",
+        "value": "MRN-575763",
+        "section": "PATIENT"
+      }
+    ]
+  }
+]
