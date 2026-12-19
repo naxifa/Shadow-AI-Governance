@@ -4,134 +4,351 @@ This document details the empirical data sources, regulatory standards, and clin
 
 ---
 
-## Week 1: Cyber Breach Severity, "Shadow AI" Surcharges & Statutory Ceilings
+Data Sources, Empirical Parameters & Methodological Justification 
 
-### 1. IBM Security & Ponemon Institute — *Cost of a Data Breach Report*
-* **URL:** https://www.ibm.com/reports/threat-intelligence/cost-of-a-data-breach
-* **Exact Evidence & Parameters Provided:**
-  * **$7.42M Baseline Incident Cost ($C_{\text{base}}$):** Global average cost of a healthcare data breach.
-  * **279-Day Lifecycle:** Average duration required to identify and contain a healthcare cyber breach (longest across surveyed industries).
-* **Methodological Modeling Choice:**
-  * The financial impact is modeled as a **Log-Normal distribution** (Min: $6.64M, Mode: $7.42M, Max: $10.93M) to account for long-tail financial exposure and high-impact catastrophe risks rather than assuming a symmetrical normal distribution.
+This document catalogs the empirical data sources, regulatory standards, clinical benchmarks, and stochastic modeling choices that parameterize the Shadow AI Governance research framework (DUMAR trust layer and 10,000-trial Monte Carlo ROSI simulation). 
 
-### 2. IBM Think / Security Intelligence — *Shadow AI Has Reached the SOC: Security Teams' Blind Spots*
-* **URL:** https://www.ibm.com/think/insights/shadow-ai-has-reached-soc-security-teams-blind-spots
-* **Exact Evidence & Parameters Provided:**
-  * **+$670,000 "Shadow AI" Surcharge ($\Delta C_{\text{shadow}}$):** Mean remediation and investigation penalty when breaches involve unvetted AI/SaaS tools.
-  * **8.3% to 9.1% Financial Footprint:** Direct share of total enterprise breach cost attributable specifically to unsanctioned generative AI usage.
-  * **20% to 43% Incident Involvement:** Proportion of modern enterprise cyber incidents that actively involve unapproved AI tools.
-  * **97% Lack Governance:** Rate of organizations impacted by AI breaches that had zero inline safeguards or automated egress controls deployed.
-* **Methodological Modeling Choice:**
-  * The incremental surcharge is implemented as a **Triangular distribution** (Min: $400k, Mode: $670k, Max: $1.10M) to represent bounded escalation costs where empirical dispersion is constrained.
+ 
 
-### 3. HHS Office for Civil Rights / Federal Register — *Civil Monetary Penalty Inflation Adjustments (45 CFR Part 102)*
-* **URL:** https://www.federalregister.gov/documents/current/title-45/subtitle-A/subchapter-A/part-102
-* **Exact Evidence & Parameters Provided:**
-  * **$2,192,204 Statutory Penalty Ceiling ($\text{Cap}_{\text{OCR}}$):** Maximum annual civil monetary penalty under 45 CFR § 102.3 for Tier 4 "Willful Neglect" HIPAA violations per violation category.
+1. Cyber Breach Severity, "Shadow AI" Surcharges & Statutory Ceilings 
 
-### 4. Electronic Code of Federal Regulations — *HIPAA Privacy Rule: Business Associate Contracts (45 CFR § 164.502(e))*
-* **URL:** https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.502
-* **Exact Evidence & Parameters Provided:**
-  * **Statutory BAA Requirement:** Legal mandate establishing that transmitting unredacted Protected Health Information (PHI) to third-party commercial LLM vendors without an executed Business Associate Agreement constitutes a direct violation of federal privacy law.
+1. IBM Security & Ponemon Institute — Cost of a Data Breach Report 
 
----
+URL: https://www.ibm.com/reports/data-breach 
 
-## Week 2: Facility Stratification & Baseline Breach Frequencies
+Parameters Provided: 
 
-### 5. American Hospital Association (AHA) — *AHA Hospital Statistics Database*
-* **URL:** https://www.aha.org/statistics
-* **Exact Evidence & Parameters Provided:**
-  * **Staffing Archetypes ($N_{\text{staff}}$):** Empirical clinical headcount distributions by facility tier:
-    * *Community Hospital:* 80 to 180 clinicians (Mode: 120).
-    * *Regional Hospital:* 800 to 2,000 clinicians (Mode: 1,200).
-    * *Academic Medical Center:* 3,500 to 7,500 clinicians (Mode: 5,000).
+Baseline Healthcare Breach Cost (
+𝐶base 
+): $7.42M global average (mode). 
 
-### 6. HHS Office for Civil Rights (OCR) — *Breach Reporting Portal*
-* **URL:** https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf
-* **Exact Evidence & Parameters Provided:**
-  * **700 to 750 Major Annual Breaches:** Federal historical baseline tracking data breaches affecting 500 or more patient records across all U.S. covered entities (~2 major incidents per calendar day).
+Containment Lifecycle: 279 days mean time to identify and contain a healthcare breach. 
 
-### 7. HIPAA Journal — *Healthcare Data Breach Statistics (2009–2024)*
-* **URL:** https://www.hipaajournal.com/healthcare-data-breach-statistics/
-* **Exact Evidence & Methodological Clarification:**
-  * **Covered Entity Aggregation:** OCR historical reporting aggregates breaches across acute care hospitals, outpatient clinics, health plans, and third-party Business Associates. Direct acute inpatient hospital incidents account for ~30% to 40% of federal filings.
-  * **10% to 15% Annual Exposure Rate:** In our simulation, this range is defined as an **aggregate exposure event probability** (direct facility compromise plus third-party vendor/shadow SaaS exposure vectors associated with clinical workflows) rather than a direct, single-facility acute breach rate.
-  * **90%+ Multi-Year Exposure:** Multi-year cumulative probability of a healthcare delivery system experiencing at least one security incident across its operational ecosystem.
+Modeling Implementation: Modeled as a Log-Normal distribution parameterized directly from the true mode and a 90% interval (5th–95th percentile span of 
+3.29𝜎 
+): 
 
-### 8. Cyentia Institute — *Information Risk Insights Study (IRIS)*
-* **URL:** https://www.cyentia.com/iris/
-* **Exact Evidence & Parameters Provided:**
-  * **Poisson Arrival Rate ($p_{\text{incident}} = 7.5 \times 10^{-6}$):** Calibration value for low-probability, high-frequency prompt egress risk, modeling annual unmitigated breach probability as $P(\text{Breach}) = 1 - e^{-\lambda}$.
+Formula: [Equation], 
+𝜇=ln(mode)+𝜎2 
+. 
 
----
+Bounds: Min (p5) = $6.64M, Mode = $7.42M, Max (p95) = $10.93M (drawn per archetype from archetype_distributions.csv). 
 
-## Week 3: Workforce Behavioral Adoption & Labor Opportunity Drag
+2. IBM Think / Security Intelligence — Shadow AI Has Reached the SOC 
 
-### 9. Wolters Kluwer Health — *Clinicians Embrace Generative AI*
-* **URL:** https://www.wolterskluwer.com/en/expert-insights/survey-finds-clinicians-embrace-generative-ai
-* **Exact Evidence & Parameters Provided:**
-  * **17% Direct Clinical Adoption ($U_{\text{direct}}$):** Baseline mode for clinicians routinely using unapproved generative AI tools for primary clinical charting, referral summarization, and diagnostic support.
-  * **40% Peer Observation Rate:** Clinicians reporting observing peers utilizing unvetted AI in their workflows.
+URL: https://www.ibm.com/think/insights/shadow-ai-has-reached-soc-security-teams-blind-spots 
 
-### 10. American Medical Association (AMA) — *Physician Sentiments on AI*
-* **URL:** https://www.ama-assn.org/practice-management/digital/ama-physicians-sentiments-ai-report
-* **Exact Evidence & Parameters Provided:**
-  * **15% Routine Adoption Baseline:** Validated the lower boundary and mode of physician generative AI adoption across clinical specialties.
-* **Methodological Modeling Choice:**
-  * Clinician adoption is parameterized using a **Beta-PERT distribution** (Min: 10%, Mode: 17%, Max: 45%). Beta-PERT is used over a triangular distribution to avoid artificial kurtosis and smooth uncertainty around the empirically supported mode.
+Parameters Provided: 
 
-### 11. Microsoft & LinkedIn — *Work Trend Index Annual Report*
-* **URL:** https://www.microsoft.com/en-us/worklab/work-trend-index/
-* **Exact Evidence & Parameters Provided:**
-  * **78% "Bring Your Own AI" (BYOAI):** Proportion of workforce using personal AI accounts on enterprise workstations.
-  * **82% Clipboard Pasting Vector:** Proportion of employees copy-pasting internal text directly into browser AI interfaces, validating the client-side clipboard intercept architecture.
+Shadow AI Surcharge (
+Δ𝐶shadow 
+): +$670,000 mean remediation/investigation premium. 
 
-### 12. U.S. Bureau of Labor Statistics (BLS) — *OEWS & Employer Costs for Employee Compensation (ECEC)*
-* **URL (OEWS):** https://www.bls.gov/oes/
-* **URL (ECEC):** https://www.bls.gov/ecec/
-* **Blended Clinical Compensation Formulation:**
-  * Clinician opportunity wage is parameterized by blending physician and nursing mean hourly compensation from the BLS Occupational Employment and Wage Statistics (OEWS), loaded with the BLS ECEC benefits factor:
-    * *Physician Mean Base Wage (BLS OEWS 29-1210/1228):* ~$125.00/hr
-    * *Registered Nurse Mean Base Wage (BLS OEWS 29-1141):* ~$45.00/hr
-    * *Assumed Clinical Query Mix:* 40% Physician / 60% Nurse & Advanced Practice Provider (APP)
-    * *Raw Blended Wage:* $(0.40 \times \$125) + (0.60 \times \$45) = \$77.00/\text{hr}$
-    * *ECEC Benefits Loading Factor:* ~1.43x (reflecting civilian/healthcare private industry benefit allocations of ~30%)
-  * **Fully Loaded Clinician Opportunity Rate:** $\$77.00 \times 1.43 \approx \mathbf{\$110.11/\text{hr}}$
-  * **Latency Formula:**
-    $$C_{\text{latency}} = \left(\frac{\text{Annual Prompts} \times 0.080\text{ s}}{3,600\text{ s/hr}}\right) \times \$110.11/\text{hr}$$
+Governance Gap: 97% of AI-breach-impacted organizations lacked automated egress controls; 20%–43% of enterprise incidents involved unapproved AI tools. 
 
----
+Modeling Implementation: Modeled as a Triangular distribution (Min: $400,000, Mode: $670,000, Max: $1,100,000). 
 
-## Week 4: Stochastic Risk Engine & Clinical NLP Benchmark Ingestion
+3. HHS Office for Civil Rights / Federal Register — 45 CFR Part 102 (§ 102.3) 
 
-### 13. Weatherhead, Golovko & McCaffrey (2026) — *Data in Brief*
-* **Journal Citation:** *ASQ-PHI: An Adversarial Synthetic Data Benchmark for Clinical De-Identification and Search Utility*, *Data in Brief*, 65, 112586.
-* **DOI URL:** https://doi.org/10.1016/j.dib.2026.112586
-* **Repositories:** [GitHub](https://github.com/JamesWeatherhead/asq-phi) | [Mendeley Data](https://data.mendeley.com/datasets/csz5dzp7nx/1)
-* **Exact Evidence & Parameters Provided:**
-  * **1,051 Clinical Benchmark Prompts:** 832 PHI-positive queries and 219 adversarial hard negatives.
-  * **2,973 Tagged HIPAA Entities:** Labeled across Safe Harbor categories, consolidated into `Name`, `Location`, `Date`, `Contact`, and `ID`.
-  * **Dataset Splits:** Stratified into 70% train (735 prompts), 15% validation (158 prompts), and 15% test (158 prompts), preserving the 219 non-PHI hard negatives for utility testing.
+URL: https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-102/section-102.3 
 
-### 14. Simulated Parameter Assumption: Daily Clinician Prompt Volume
-* **Classification:** Explicit Modeler Assumption (Exploratory Bounds).
-* **Rationale:** Because Shadow AI operates unmonitored across consumer browser interfaces without EHR integration, empirical daily prompt counts across health system staff remain unmeasured in published literature.
-* **Simulation Parameter:** Modeled as a uniform exploratory range of **2 to 12 prompts per active clinician per shift**.
-* **Methodological Control:** Subjected to one-way sensitivity analysis across $1\text{ to }15\text{ prompts/day}$ to evaluate model sensitivity and ensure positive return on security investment (ROSI) under low query volumes.
+Parameters Provided: 
 
-### 15. Simulated Parameter Assumption: Incidental PHI Prompt Density
-* **Classification:** Explicit Modeler Assumption (Calibrated against Enterprise DLP Industry Benchmarks).
-* **Rationale:** Replaced preliminary literature placeholders with synthetic exploratory bounds informed by enterprise Data Loss Prevention (DLP) telemetry tracking unstructured text egress.
-* **Simulation Parameter:** Modeled as a bounded stochastic parameter between **15% and 40% of unsanctioned clinical queries containing incidental Safe Harbor PHI**.
-* **Methodological Control:** Evaluated across a sensitivity range of $5\%\text{ to }50\%$ to confirm trust layer net savings across varying levels of clinician documentation discipline.
+Maximum Statutory Penalty Ceiling (
+CapOCR 
+): $2,192,204 annual civil monetary penalty cap for Tier 4 "Willful Neglect" violations per category. 
 
-## Week 5
+Modeling Implementation: Excluded from the Base Case (operational severity only) to avoid overstating average expected fines, and toggled on only in the Regulatory Ceiling scenario as a worst-case statutory upper bound. 
 
-### 16. Humphreys, Bhat, Guttridge, Pasricha & Seth (2025) — *Gartner Research*
-* **Report Citation:** *Market Guide for AI Gateways*, Gartner Research, ID G00839683, Published 13 October 2025.
-* **Document URL:** https://www.gartner.com/document/7051698
-* **Exact Evidence & Parameters Provided:**
-  * **Enterprise Adoption & Growth Trajectory:** 25% of software engineering teams building multi-model architectures utilized AI gateways in 2025, projected to expand to 70% by 2028.
-  * **AI TRISM Governance Standard:** Defines AI Gateways as a centralized control plane enforcing AI Trust, Risk, and Security Management (AI TRISM) via bidirectional request and response guardrails (automated sensitive data detection and redaction).
-  * **Latency & Performance Vulnerability:** Identifies gateway processing latency and performance drag as primary technical obstacles inhibiting enterprise deployment for real-time interactive workloads.
-  * **Market Sizing & Deployment Paradigms:** Assesses the 2025 AI Gateway market between $50M and $100M, detailing deployment trade-offs across on-premises, edge, cloud, and hybrid infrastructure.
+4. Electronic Code of Federal Regulations — HIPAA Privacy Rule (45 CFR § 164.502(e)) 
+
+URL: https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.502 
+
+Legal Basis: Transmitting unredacted PHI to external commercial LLM APIs without an executed Business Associate Agreement (BAA) constitutes a direct HIPAA violation. 
+
+ 
+
+2. Hospital Archetypes & Incident Frequency Calibration 
+
+5. American Hospital Association (AHA) — AHA Hospital Statistics 
+
+URL: https://www.aha.org/statistics 
+
+Archetype Stratification (
+𝑁staff 
+): Modeled as total hospital FTE staff (Triangular distribution centered on archetype modes) to match static_calc.py and distributions.py: 
+
+Community Hospital: Mode = 500 total staff (~80–100 beds; 85 active shadow AI users at 17% adoption). 
+
+Regional Hospital: Mode = 3,500 total staff (~350 beds; 595 active shadow AI users at 17% adoption). 
+
+Academic Medical Center: Mode = 14,000 total staff (~1,100 beds; 2,380 active shadow AI users at 17% adoption). 
+
+6. HHS Office for Civil Rights (OCR) — Breach Reporting Portal 
+
+URL: https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf 
+
+Baseline Incident Context: ~700–750 major healthcare data breaches affecting 
+≥500 
+ individuals annually across U.S. covered entities and business associates. 
+
+7. Cyentia Institute — Information Risk Insights Study (IRIS) & Conversion Prior 
+
+URL: https://www.cyentia.com/iris/ 
+
+Modeling Implementation (Updated): 
+
+Replaced earlier uncalibrated placeholder (0.008 / 0.8%) with an explicit Beta-PERT conversion prior for the probability that a PHI-containing shadow AI prompt triggers a reportable breach: 
+
+𝑝(breach∣PHI)
+p
+breach
+PHI
+ 
+: Min = 
+1.0×10−5
+1
+.
+0
+×
+10
+−
+5
+ 
+, Mode = 
+5.0×10−5
+5
+.
+0
+×
+10
+−
+5
+ 
+, Max = 
+1.0×10−4
+1
+.
+0
+×
+10
+−
+4
+ 
+ (with Cyentia's 
+7.5×10−6
+7
+.
+5
+×
+10
+−
+6
+ 
+ noted as an earlier baseline comparison). 
+
+Expected Annual Loss (ALE): Uses uncapped Poisson expected frequency (
+ALE=𝜆×severity
+ALE
+=
+𝜆
+×
+severity
+ 
+, where 
+𝜆=annual PHI prompts×𝑝(breach∣PHI) 
+) rather than capping annual loss at a single breach (
+1−𝑒−𝜆 
+). 
+
+Probability of 
+≥1
+≥
+1
+ 
+ reportable breach per year (
+𝑃(≥1)=1−𝑒−𝜆
+P
+≥
+1
+=
+1
+−
+e
+−
+𝜆
+ 
+) is reported separately for risk communication only. 
+
+ 
+
+3. Workforce Behavior, Labor Cost & Latency Scenarios 
+
+8. Wolters Kluwer Health & AMA — Clinician Generative AI Adoption 
+
+Wolters Kluwer (2024 Survey): https://www.wolterskluwer.com/en/news/gen-ai-clincian-survey-press-release 
+
+Wolters Kluwer (2026 Future Ready Healthcare Survey): https://www.wolterskluwer.com/en/know/future-ready-healthcare/key-survey-findings/from-experimentation-to-embedded-infrastructure 
+
+AMA (2026 Physician Survey on Augmented Intelligence): https://www.ama-assn.org/practice-management/digital-health/physician-survey-augmented-intelligence 
+
+AMA (2026 Report PDF): https://www.ama-assn.org/system/files/physician-ai-sentiment-report.pdf 
+
+Direct Adoption (
+𝑈direct
+U
+direct
+ 
+): Modeled as a Beta-PERT distribution (Min: 10%, Mode: 17%, Max: 45%) reflecting routine clinical usage of unapproved generative AI. 
+
+9. Microsoft & LinkedIn — Work Trend Index Annual Report 
+
+URL: https://www.microsoft.com/en-us/worklab/work-trend-index/ 
+
+Behavioral Vector: 78% BYOAI adoption; 82% of employees copy-paste internal text into browser AI interfaces, motivating the client-side/inline egress intercept architecture. 
+
+10. U.S. Bureau of Labor Statistics (BLS) — OEWS & ECEC 
+
+URLs: https://www.bls.gov/oes/ | https://www.bls.gov/ecec/ 
+
+Blended Clinical Opportunity Cost (
+𝑊clinical
+W
+clinical
+ 
+): 
+
+Canonical Script Value: $95.00/hr blended clinical opportunity cost is currently implemented in static_calc.py and distributions.py. 
+
+(BLS Reference Check: 40% Physician [$125/hr] + 60% RN/APP [$45/hr] = $77.00/hr raw; multiplied by ~1.43x ECEC benefits loading = $110.11/hr fully loaded. Ensure code and paper tables cite the exact same rate consistently.) 
+
+11. Evaluated Inference Latency Scenarios (
+Δ𝑡filter
+Δ
+t
+filter
+ 
+) 
+
+Base Case (Production Inline Target): 0.080 s (80 ms) per prompt. 
+
+Latency Stress Test (Empirical Kaggle T4): 17.37 s/note measured average single-GPU unoptimized batch latency from the upgraded DUMAR evaluation. 
+
+TCO Accounting: Separates Year 1 TCO (
+license+one-time deploy+latency drag
+license
++
+one-time deploy
++
+latency drag
+ 
+) from 3-Year Amortized Annual TCO (
+license+deploy3+latency drag
+license
++
+deploy
+3
++
+latency drag
+ 
+). 
+
+ 
+
+4. Clinical NLP Datasets & Empirical Trust Layer Benchmarks 
+
+12. ASQ-PHI (Training & In-Domain Benchmark) 
+
+Citation: Weatherhead, Golovko & McCaffrey (2026), ASQ-PHI: An Adversarial Synthetic Data Benchmark for Clinical De-Identification and Search Utility, Data in Brief, 65, 112586. https://doi.org/10.1016/j.dib.2026.112586 
+
+Repositories: GitHub | Mendeley Data 
+
+Composition: 1,051 clinical prompts (832 PHI-positive, 219 adversarial hard negatives); 2,973 HIPAA Safe Harbor entities (Name, Location, Date, Contact, ID). 
+
+Splits: 70% train (735), 15% validation (158), 15% test (158). 
+
+13. Multi-Domain Out-of-Domain Evaluation (DUMAR Upgraded Pipeline) 
+
+A. PMC-Patients (Biomedical Case Summaries) 
+
+Citation: Zhao, Z., Jin, Q., Chen, F., Peng, T., & Yu, S. (2023). A large-scale dataset of patient summaries for retrieval-based clinical decision support systems. Scientific Data, 10(1), 909. 
+
+DOI URL: https://doi.org/10.1038/s41597-023-02814-8 
+
+Repositories: PMC-Patients Homepage | GitHub | PubMed Central Full Text | Hugging Face | Figshare 
+
+Dataset Scope: 167,000+ patient summaries extracted from PubMed Central case reports under a CC BY-NC-SA 4.0 license. 
+
+Exact Evidence & Parameters Provided (500-Note Test Slice): 
+
+Evaluation Subset: 500 unseen clinical notes (pmc_500_test.jsonl). 
+
+10.23% Entity-Level Breach Rate (89.77% recall proxy). 
+
+B. MTSamples (Multi-Specialty Medical Transcriptions) 
+
+Primary Source: MTSamples — Medical Transcription Sample Reports & Examples 
+
+URL: https://www.mtsamples.com/ 
+
+Kaggle Mirror: Medical Transcriptions Dataset (tboyle10/medicaltranscriptions) 
+
+Dataset Scope: ~5,000 free-text sample medical transcription reports spanning 40 clinical specialties (e.g., Surgery, Consult - History and Phy., Cardiovascular / Pulmonary, Discharge Summary). 
+
+Exact Evidence & Parameters Provided (500-Note Test Slice): 
+
+Evaluation Subset: 500 unseen clinical notes (mtsamples_500_test.jsonl). 
+
+7.03% Entity-Level Breach Rate (92.97% recall proxy). 
+
+C. Combined Multi-Domain Summary & Monte Carlo Parameterization 
+
+Combined Multi-Domain Total (1,000 unseen notes): 8.63% entity-level breach rate (91.37% recall proxy). 
+
+Average Evaluation Latency: 17.37 s/note (single-GPU Kaggle T4 stress-test benchmark). 
+
+Methodological Modeling Choice: 
+
+Rather than freezing the miss rate as a constant, distributions.py samples it stochastically via Beta-PERT [0.0703, 0.0863, 0.1023], bounded by the MTSamples (lower/easier) and PMC-Patients (upper/harder) out-of-domain breach rates, explicitly labeled as a first-order entity-level proxy for prompt-level breach reduction. 
+
+14. Gartner Research — Market Guide for AI Gateways (2025) 
+
+Citation: Humphreys, Bhat, Guttridge, Pasricha & Seth (2025), Market Guide for AI Gateways, Gartner Research, ID G00839683, Published October 13, 2025. 
+
+URL: https://www.gartner.com/en/documents/7051698 (Subscription required; report title, publication date, and summary are publicly visible.) 
+
+Exact Evidence & Parameters Provided: 
+
+Enterprise Adoption & Growth Trajectory: 25% of software engineering teams building multi-model architectures utilized AI gateways in 2025, projected to expand to 70% by 2028. 
+
+AI TRISM Governance Standard: Defines AI Gateways as a centralized control plane enforcing AI Trust, Risk, and Security Management (AI TRISM) via bidirectional request and response guardrails (automated sensitive data detection and redaction). 
+
+Latency & Performance Vulnerability: Identifies gateway processing latency and performance drag as primary technical obstacles inhibiting enterprise deployment for real-time interactive workloads. 
+
+Market Sizing & Deployment Paradigms: Assesses the 2025 AI Gateway market between $50M and $100M, detailing deployment trade-offs across on-premises, edge, cloud, and hybrid infrastructure. 
+
+Relevance: Validates the inline bidirectional AI TRISM proxy architecture and identifies gateway latency as the primary operational barrier for real-time clinical workflows. 
+
+ 
+
+5. Explicit Modeler Assumptions (Sensitivity-Tested) 
+
+Daily Clinician Prompt Volume (
+𝑄prompt
+Q
+prompt
+ 
+): Bounded exploratory assumption (Triangular distribution centered on archetype modes; 250 clinical workdays/year). 
+
+Incidental PHI Prompt Density (
+𝑃phi
+P
+phi
+ 
+): Bounded Beta-PERT assumption informed by enterprise DLP unstructured text egress benchmarks. Data Sources, Empirical Parameters & Methodological Justification 
+
+This document catalogs the empirical data sources, regulatory standards, clinical benchmarks, and stochastic modeling choices that parameterize the Shadow AI Governance research framework (DUMAR trust layer and 10,000-trial Monte Carlo ROSI simulation). 
+
+ 
+
+ 
