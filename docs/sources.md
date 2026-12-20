@@ -329,6 +329,12 @@ Market Sizing & Deployment Paradigms: Assesses the 2025 AI Gateway market betwee
 
 Relevance: Validates the inline bidirectional AI TRISM proxy architecture and identifies gateway latency as the primary operational barrier for real-time clinical workflows. 
 
+15. Ojowa, Marques & Goncalves — Shadow AI in Organisations (2026)
+
+Citation: Ojowa, A., Marques, M., & Goncalves, A. (2026), Shadow AI in Organisations: A Practical Framework for Detection, Risk Classification, and Governance, Preprints.org, Feb. 28, 2026, doi: 10.20944/preprints202602.1924.v1 (not peer-reviewed; CC BY 4.0)
+URL: https://www.preprints.org/manuscript/202602.1924
+Key Evidence: 5-dimension risk taxonomy (Critical–Low tiers), 6-stage lifecycle (Discover–Improve), proportionate paths (Block, Replace, Regularise), multi-layer detection limits (TLS, BYOD, local models), and obligations-to-evidence / XAI audit logs (GDPR & EU AI Act).
+Relevance: Conceptual governance baseline that your thesis empirically tests—extending GDPR/EU AI Act framing to HIPAA, replacing blanket bans with inline DUMAR sanitization, and turning XAI-as-evidence into Breach Explanation Cards plus 10,000-trial ROSI.
  
 
 5. Explicit Modeler Assumptions (Sensitivity-Tested) 
