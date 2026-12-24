@@ -70,20 +70,21 @@ Legal Basis: Transmitting unredacted PHI to external commercial LLM APIs without
 
 2. Hospital Archetypes & Incident Frequency Calibration 
 
-5. American Hospital Association (AHA) — AHA Hospital Statistics 
+5. American Hospital Association (AHA) — Fast Facts on U.S. Hospitals, 2026 (Macro Context Only) 
 
-URL: https://www.aha.org/statistics 
+URL: https://www.aha.org/statistics/fast-facts-us-hospitals (PDF: https://www.aha.org/system/files/media/file/2026/02/Fast-Facts-on-US-Hospitals-2026.pdf; full AHA Hospital Statistics database/tables require license or account access; do not use SHSMD as the primary source) 
 
-Archetype Stratification (
-𝑁staff 
-): Modeled as total hospital FTE staff (Triangular distribution centered on archetype modes) to match static_calc.py and distributions.py: 
+National Hospital Context: 6,100 total U.S. hospitals; 5,121 community hospitals (2,984 nongovernment not-for-profit, 1,224 investor-owned, 913 state/local government); 3,567 community hospitals in a system; 907,216 total staffed beds (775,297 in community hospitals); 35,658,583 total admissions (1,797 rural and 3,324 urban community hospitals) 
 
-Community Hospital: Mode = 500 total staff (~80–100 beds; 85 active shadow AI users at 17% adoption). 
+Archetype Stratification ($N_{\text{staff}}$): Modeler-defined simulation archetypes in static_calc.py and distributions.py (Triangular distributions; not AHA-reported averages): 
 
-Regional Hospital: Mode = 3,500 total staff (~350 beds; 595 active shadow AI users at 17% adoption). 
+Community Hospital: Mode = 500 total staff (~80–100 beds; 85 active shadow AI users at 17% adoption) 
 
-Academic Medical Center: Mode = 14,000 total staff (~1,100 beds; 2,380 active shadow AI users at 17% adoption). 
+Regional Hospital: Mode = 3,500 total staff (~350 beds; 595 active shadow AI users at 17% adoption) 
 
+Academic Medical Center: Mode = 14,000 total staff (~1,100 beds; 2,380 active shadow AI users at 17% adoption) 
+
+ 
 6. HHS Office for Civil Rights (OCR) — Breach Reporting Portal 
 
 URL: https://ocrportal.hhs.gov/ocr/breach/breach_report.jsf 

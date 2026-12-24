@@ -1,0 +1,135 @@
+Financial Risk of Shadow AI in Healthcare 
+
+Progress Report – Week 6 
+
+ 
+
+1. Real-World Data for the Risk Model 
+
+To find realistic numbers for hospital costs, I spoke with our research librarian. I am reviewing ABI/INFORM, Business Source Premier, IBISWorld, Gartner, IEEE, ACM, and PubMed for industry surveys and cyber insurance claim data. 
+
+Data Currently In Use (For Monte Carlo Calibration) 
+
+HHS OCR Breach Portal: I filtered the data to include only active cases classified as “Healthcare Provider,” reducing the dataset from 753 total cases to 578 healthcare-related incidents. 
+
+Table 1: Empirical Breach Severity Metrics from HHS OCR Case Investigations 
+
+Metric / Percentile 
+
+Individuals Affected (Records) 
+
+Archetype Calibration Alignment 
+
+Minimum Threshold 
+
+500 
+
+Statutory reporting cutoff for HHS OCR portal inclusion 
+
+25th Percentile (P_25) 
+
+1,276 
+
+Community Clinic / Small Provider baseline calibration 
+
+50th Percentile (Median) 
+
+6,242 
+
+Mid-Sized Regional Hospital baseline (S_med) 
+
+75th Percentile (P_75) 
+
+29,495 
+
+Upper exposure threshold for Regional Provider archetypes 
+
+90th Percentile (P_90) 
+
+102,126 
+
+Enterprise / Academic Medical Center tier baseline 
+
+Sample Mean (mu) 
+
+79,462 
+
+Arithmetic average (heavily pulled by extreme right-tail incidents) 
+
+Maximum Recorded Impact 
+
+4,115,802 
+
+Empirical catastrophic worst-case event in sample 
+
+Total Sample Size (N) 
+
+578 
+
+Total confirmed Healthcare Provider IT breach investigations 
+
+ 
+
+Key Findings: 
+
+Skewed Distribution: The average breach affects 79,462 records, nearly 13 times more than the median of 6,242. Using the average alone can overestimate risk for small clinics and underestimate major breaches at large hospitals. 
+
+ Hospital Size Mapping: The model uses breach data percentiles to match risk levels to hospital sizes: 
+
+Community Clinics: 25th–50th percentile (1,276–6,242 records) 
+
+Regional Medical Centers: 50th–75th percentile (6,242–29,495 records) 
+
+Academic Medical Centers: 75th–90th+ percentile (29,495–102,126+ records) 
+
+ 
+
+2. Model Training & Technical Fixes 
+
+I am fine-tuning a Small Language Model (SLM), Microsoft Phi-3 Mini (3.8B), using 4-bit QLoRA. An SLM was chosen because an inline security gateway requires low latency; clinicians will bypass tools that cause interface lag. Due to local RAM limits, training runs on Google Colab using a free NVIDIA Tesla T4 GPU. 
+
+Training Complete: The native Hugging Face Trainer resolved earlier library errors. Training loss decreased from 0.80 to 0.35, confirming the model learned Safe Harbor redaction patterns. 
+
+I am still working on getting the desired output from the model. I am testing the Phi-3 model with my LoRA adapter to check whether it removes patient information while keeping important medical details. I am also saving my work and results to Google Drive. The model is taking time to load, so I am still troubleshooting and testing the output. 
+
+3. Repository & Tool Updates 
+
+All updated methodology files (Section 5), preprocessing scripts, and training splits are available on GitHub: 
+
+GitHub Repository: Shadow-AI-Governancehttps://github.com/naxifa/Shadow-AI-Governance 
+
+4. What I Will Be Doing Next 
+
+Run the Financial Simulation: Run the Python script with the empirical HHS inputs to finish the 10,000-trial Monte Carlo simulation and generate Expected Loss figures. 
+
+Test the Model on Tricky Prompts: Run live inference using the peft script to test Safe Harbor redaction against edge-case clinical queries. 
+
+Evaluate Redaction Accuracy: Benchmark the model against the ASQ-PHI test split to verify it protects PHI without removing non-sensitive clinical values (such as lab measurements or dosages). 
+
+Finalize Numbers: Add the final financial loss calculations and charts into the report. 
+
+5. Questions for Guidance 
+
+Dataset Size: ASQ-PHI has 735 training questions and 316 testing questions. Is this enough, or should I generate more synthetic clinical queries? 
+
+Hospital and Cyber-Loss Data: Do we have access to AHA Annual Survey data or Advisen cyber-claims datasets?  
+
+Methodology Feedback: Do you have any feedback on the HHS percentiles in Table 1 or the SLM setup before I run the final Monte Carlo risk simulation? 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
